@@ -10,11 +10,21 @@ ekey bionyx fingerprint access control: identification and opening events
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+1. In the integration settings, name your ekey functions (up to 5, e.g. "Front door"). Leave unused ones empty.
+2. Link **Gladys Plus** (paste your Open API key in the webhooks block): the ekey bionyx cloud reaches your Gladys through its relay.
+3. Click **Show webhook URLs**, then in the ekey bionyx app create one webhook per function with the matching URL.
+
+Each URL carries `?function=<number>`: with a single function, the parameter is optional. Keep the URLs private, they are the only secret.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each named function becomes a device with a binary sensor, on for a few seconds (setting _Event duration_) when a finger is recognized. The history is kept.
+
+### Scenes and dashboards
+
+- **Trigger** "Fingerprint recognized": filter on a function, variable `{{triggerEvent.data.function}}`.
+- **Action** "Get a function's webhook URL": returns the URL (empty without Gladys Plus).
+- **Widget** "ekey functions": live state and last recognition (since the integration started) of each function.
 
 ## Help
 

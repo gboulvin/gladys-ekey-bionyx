@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2a43"/>
+  <rect y="400" width="800" height="134" fill="#0b1f33"/>
+  <g fill="none" stroke="#ffb400" stroke-width="12" stroke-linecap="round">
+    <path d="M250 270 a110 110 0 0 1 220 0"/>
+    <path d="M280 290 a80 80 0 0 1 160 0 v30"/>
+    <path d="M310 300 a50 50 0 0 1 100 0 v50"/>
+    <path d="M340 310 a20 20 0 0 1 40 0 v70"/>
+    <path d="M225 300 v30 M450 270 v90 M420 340 v60 M395 380 v20"/>
+  </g>
+  <rect x="540" y="150" width="130" height="240" rx="18" fill="#1b4a73" stroke="#ffb400" stroke-width="6"/>
+  <circle cx="605" cy="215" r="28" fill="#ffb400"/>
+  <rect x="585" y="270" width="40" height="70" rx="6" fill="#0f2a43"/>
+  <text x="400" y="110" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">ekey bionyx</text>
+  <text x="400" y="480" font-family="Helvetica, Arial, sans-serif" font-size="32" fill="#9fc3e3" text-anchor="middle">Fingerprint access control</text>
+</svg>
