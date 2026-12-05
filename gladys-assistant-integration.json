@@ -4,146 +4,261 @@
   "name": "ekey bionyx",
   "description": {
     "en": "ekey bionyx fingerprint access control: identification and opening events",
-    "fr": "Intégration ekey bionyx pour Gladys Assistant.",
-    "de": "ekey bionyx-Integration für Gladys Assistant.",
-    "es": "Integración de ekey bionyx para Gladys Assistant."
+    "fr": "Contrôle d'accès par empreinte ekey bionyx : événements d'identification et d'ouverture",
+    "de": "ekey bionyx Fingerabdruck-Zutrittskontrolle: Identifikations- und Öffnungsereignisse",
+    "es": "Control de acceso por huella ekey bionyx: eventos de identificación y apertura"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ekey-bionyx:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ekey-bionyx/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
+  "webhooks": [
+    {
+      "key": "ekey_event",
+      "label": {
+        "en": "ekey bionyx events",
+        "fr": "Événements ekey bionyx",
+        "de": "ekey-bionyx-Ereignisse",
+        "es": "Eventos de ekey bionyx"
+      },
+      "mode": "fire_and_forget"
+    }
+  ],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "In the ekey bionyx app, create a webhook per function and paste the URL given by the 'Show webhook URLs' button. Gladys Plus is required to relay the calls.",
+        "fr": "Dans l'application ekey bionyx, créez un webhook par fonction et collez l'URL donnée par le bouton « Afficher les URL ». Gladys Plus est requis pour relayer les appels.",
+        "de": "Erstellen Sie in der ekey-bionyx-App pro Funktion einen Webhook und fügen Sie die URL der Schaltfläche „Webhook-URLs anzeigen“ ein. Gladys Plus ist als Relay nötig.",
+        "es": "En la app ekey bionyx, cree un webhook por función y pegue la URL del botón «Mostrar URL de webhooks». Se necesita Gladys Plus para retransmitir las llamadas."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/ekeybionyx/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "function_1",
+      "type": "string",
+      "label": {
+        "en": "Function 1",
+        "fr": "Fonction 1",
+        "de": "Funktion 1",
+        "es": "Función 1"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Name given in the ekey bionyx app (e.g. Front door). Leave empty if unused.",
+        "fr": "Nom donné dans l'application ekey bionyx (ex. Porte d'entrée). Vide si inutilisée.",
+        "de": "Name in der ekey-bionyx-App (z. B. Haustür). Leer lassen, wenn ungenutzt.",
+        "es": "Nombre en la app ekey bionyx (p. ej. Puerta). Vacío si no se usa."
+      },
+      "placeholder": {
+        "en": "e.g. Front door",
+        "fr": "ex. Porte d'entrée",
+        "de": "z. B. Haustür",
+        "es": "p. ej. Puerta de entrada"
+      },
+      "required": false
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "function_2",
+      "type": "string",
+      "label": {
+        "en": "Function 2",
+        "fr": "Fonction 2",
+        "de": "Funktion 2",
+        "es": "Función 2"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Name given in the ekey bionyx app (e.g. Front door). Leave empty if unused.",
+        "fr": "Nom donné dans l'application ekey bionyx (ex. Porte d'entrée). Vide si inutilisée.",
+        "de": "Name in der ekey-bionyx-App (z. B. Haustür). Leer lassen, wenn ungenutzt.",
+        "es": "Nombre en la app ekey bionyx (p. ej. Puerta). Vacío si no se usa."
+      },
+      "placeholder": {
+        "en": "e.g. Front door",
+        "fr": "ex. Porte d'entrée",
+        "de": "z. B. Haustür",
+        "es": "p. ej. Puerta de entrada"
+      },
+      "required": false
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "function_3",
+      "type": "string",
+      "label": {
+        "en": "Function 3",
+        "fr": "Fonction 3",
+        "de": "Funktion 3",
+        "es": "Función 3"
+      },
+      "description": {
+        "en": "Name given in the ekey bionyx app (e.g. Front door). Leave empty if unused.",
+        "fr": "Nom donné dans l'application ekey bionyx (ex. Porte d'entrée). Vide si inutilisée.",
+        "de": "Name in der ekey-bionyx-App (z. B. Haustür). Leer lassen, wenn ungenutzt.",
+        "es": "Nombre en la app ekey bionyx (p. ej. Puerta). Vacío si no se usa."
+      },
+      "placeholder": {
+        "en": "e.g. Front door",
+        "fr": "ex. Porte d'entrée",
+        "de": "z. B. Haustür",
+        "es": "p. ej. Puerta de entrada"
+      },
+      "required": false
+    },
+    {
+      "key": "function_4",
+      "type": "string",
+      "label": {
+        "en": "Function 4",
+        "fr": "Fonction 4",
+        "de": "Funktion 4",
+        "es": "Función 4"
+      },
+      "description": {
+        "en": "Name given in the ekey bionyx app (e.g. Front door). Leave empty if unused.",
+        "fr": "Nom donné dans l'application ekey bionyx (ex. Porte d'entrée). Vide si inutilisée.",
+        "de": "Name in der ekey-bionyx-App (z. B. Haustür). Leer lassen, wenn ungenutzt.",
+        "es": "Nombre en la app ekey bionyx (p. ej. Puerta). Vacío si no se usa."
+      },
+      "placeholder": {
+        "en": "e.g. Front door",
+        "fr": "ex. Porte d'entrée",
+        "de": "z. B. Haustür",
+        "es": "p. ej. Puerta de entrada"
+      },
+      "required": false
+    },
+    {
+      "key": "function_5",
+      "type": "string",
+      "label": {
+        "en": "Function 5",
+        "fr": "Fonction 5",
+        "de": "Funktion 5",
+        "es": "Función 5"
+      },
+      "description": {
+        "en": "Name given in the ekey bionyx app (e.g. Front door). Leave empty if unused.",
+        "fr": "Nom donné dans l'application ekey bionyx (ex. Porte d'entrée). Vide si inutilisée.",
+        "de": "Name in der ekey-bionyx-App (z. B. Haustür). Leer lassen, wenn ungenutzt.",
+        "es": "Nombre en la app ekey bionyx (p. ej. Puerta). Vacío si no se usa."
+      },
+      "placeholder": {
+        "en": "e.g. Front door",
+        "fr": "ex. Porte d'entrée",
+        "de": "z. B. Haustür",
+        "es": "p. ej. Puerta de entrada"
+      },
+      "required": false
+    },
+    {
+      "key": "pulse_seconds",
+      "type": "number",
+      "label": {
+        "en": "Event duration (s)",
+        "fr": "Durée de l'événement (s)",
+        "de": "Ereignisdauer (s)",
+        "es": "Duración del evento (s)"
+      },
+      "description": {
+        "en": "Seconds a function sensor stays on after a fingerprint is recognized.",
+        "fr": "Secondes pendant lesquelles le capteur d'une fonction reste actif après une reconnaissance.",
+        "de": "Sekunden, die der Sensor nach einer Erkennung aktiv bleibt.",
+        "es": "Segundos que el sensor permanece activo tras un reconocimiento."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 5,
+      "min": 1,
+      "max": 300
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "show_webhooks",
+      "label": {
+        "en": "Show webhook URLs",
+        "fr": "Afficher les URL des webhooks",
+        "de": "Webhook-URLs anzeigen",
+        "es": "Mostrar URL de webhooks"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "function_triggered",
+      "label": {
+        "en": "Fingerprint recognized",
+        "fr": "Empreinte reconnue",
+        "de": "Fingerabdruck erkannt",
+        "es": "Huella reconocida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A finger was recognized and an ekey function (opening) was triggered.",
+        "fr": "Un doigt a été reconnu et une fonction ekey (ouverture) a été déclenchée.",
+        "de": "Ein Finger wurde erkannt und eine ekey-Funktion (Öffnung) ausgelöst.",
+        "es": "Se reconoció un dedo y se activó una función ekey (apertura)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Function",
+            "fr": "Fonction",
+            "de": "Funktion",
+            "es": "Función"
+          },
+          "required": false
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "function",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Function name",
+            "fr": "Nom de la fonction",
+            "de": "Funktionsname",
+            "es": "Nombre de la función"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "get_webhook_url",
+      "label": {
+        "en": "Get a function's webhook URL",
+        "fr": "Obtenir l'URL du webhook d'une fonction",
+        "de": "Webhook-URL einer Funktion abrufen",
+        "es": "Obtener la URL del webhook de una función"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Returns the URL to register in the ekey bionyx app (empty without Gladys Plus).",
+        "fr": "Renvoie l'URL à enregistrer dans l'app ekey bionyx (vide sans Gladys Plus).",
+        "de": "Gibt die in der ekey-bionyx-App einzutragende URL zurück (leer ohne Gladys Plus).",
+        "es": "Devuelve la URL para registrar en la app ekey bionyx (vacía sin Gladys Plus)."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,28 +266,45 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Function",
+            "fr": "Fonction",
+            "de": "Funktion",
+            "es": "Función"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Webhook URL",
+            "fr": "URL du webhook",
+            "de": "Webhook-URL",
+            "es": "URL del webhook"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "functions_status",
+      "label": {
+        "en": "ekey functions",
+        "fr": "Fonctions ekey",
+        "de": "ekey-Funktionen",
+        "es": "Funciones ekey"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Live state and last recognition of each ekey function.",
+        "fr": "État en direct et dernière reconnaissance de chaque fonction ekey.",
+        "de": "Live-Status und letzte Erkennung jeder ekey-Funktion.",
+        "es": "Estado en vivo y último reconocimiento de cada función ekey."
+      },
+      "icon": "key",
       "action_timeout_seconds": 15
     }
   ]

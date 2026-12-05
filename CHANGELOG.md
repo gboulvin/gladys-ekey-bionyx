@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the ekey bionyx integration, created from the Gladys JavaScript template.
+- First version of the ekey bionyx integration: up to 5 named ekey functions, each a device with a binary event sensor, fed by the ekey bionyx webhooks relayed through Gladys Plus.
+- Scene trigger "Fingerprint recognized", scene action "Get a function's webhook URL", configuration button "Show webhook URLs" and dashboard widget "ekey functions".
+- English, French, German and Spanish manifest texts and documentation, and a new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, the weather example and their tests from the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ekey-bionyx/commits/main
